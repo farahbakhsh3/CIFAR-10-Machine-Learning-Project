@@ -41,7 +41,8 @@ def full_classification_report(model, X, y):
         total = cm[i].sum()
         correct = cm[i, i]
         incorrect = total - correct
-        percent = correct / total * 100
+        # A class may be absent from a small/custom evaluation split.
+        percent = correct / total * 100 if total else 0.0
         per_class.append({
             "Class": class_name,
             "Total": total,
@@ -54,7 +55,10 @@ def full_classification_report(model, X, y):
     display(per_class_df)
 
     # Classification Report (precision, recall, f1-score, support)
-    clf_report = classification_report(y_true, y_pred, target_names=class_names, output_dict=True)
+    clf_report = classification_report(
+        y_true, y_pred, target_names=class_names, output_dict=True,
+        zero_division=0
+    )
     clf_report_df = pd.DataFrame(clf_report).transpose()
     print("\nClassification Report:\n")
     display(clf_report_df)
@@ -153,22 +157,26 @@ def full_classification_report_sklearn(model, X, y):
     per_class = []
     for i, class_name in enumerate(class_names):
         total = cm[i].sum()
-        correct = cm[i,i]
+        correct = cm[i, i]
         incorrect = total - correct
-        percent = correct / total * 100
+        # A class may be absent from a small/custom evaluation split.
+        percent = correct / total * 100 if total else 0.0
         per_class.append({
             "Class": class_name,
             "Total": total,
             "Correct": correct,
             "Incorrect": incorrect,
-            "Accuracy (%)": round(percent,2)
+            "Accuracy (%)": round(percent, 2)
         })
     per_class_df = pd.DataFrame(per_class)
     print("\nPer-Class Performance:\n")
     display(per_class_df)
 
     # Classification Report
-    clf_report = classification_report(y, y_pred, target_names=class_names, output_dict=True)
+    clf_report = classification_report(
+        y, y_pred, target_names=class_names, output_dict=True,
+        zero_division=0
+    )
     clf_report_df = pd.DataFrame(clf_report).transpose()
     print("\nClassification Report:\n")
     display(clf_report_df)
@@ -206,22 +214,24 @@ def evaluate_sklearn_models(models_list, X_test, y_test):
             total = cm[i].sum()
             correct = cm[i, i]
             incorrect = total - correct
-            percent = correct / total * 100
+            percent = correct / total * 100 if total else 0.0
             per_class.append({
                 "Class": class_name,
                 "Total": total,
                 "Correct": correct,
                 "Incorrect": incorrect,
-                "Accuracy (%)": round(percent,2)
+                "Accuracy (%)": round(percent, 2)
             })
         per_class_df = pd.DataFrame(per_class)
         print("\nPer-Class Performance:\n")
         display(per_class_df)
 
         # Classification Report
-        clf_report = classification_report(y_test, y_pred, target_names=class_names, output_dict=True)
+        clf_report = classification_report(
+            y_test, y_pred, target_names=class_names, output_dict=True,
+            zero_division=0
+        )
         clf_report_df = pd.DataFrame(clf_report).transpose()
-        print("\nClassification Report:\n")
         display(clf_report_df)
 
         print("\n\n")
