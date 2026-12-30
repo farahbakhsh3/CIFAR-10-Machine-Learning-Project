@@ -30,7 +30,7 @@ def full_classification_report(model, X, y):
     print(f"Test Accuracy: {acc:.4f}\n")
 
     # Confusion Matrix
-    cm = confusion_matrix(y_true, y_pred)
+    cm = confusion_matrix(y_true, y_pred, labels=np.arange(len(class_names)))
     cm_df = pd.DataFrame(cm, index=class_names, columns=class_names)
     print("Confusion Matrix:\n")
     display(cm_df)
@@ -56,7 +56,7 @@ def full_classification_report(model, X, y):
 
     # Classification Report (precision, recall, f1-score, support)
     clf_report = classification_report(
-        y_true, y_pred, target_names=class_names, output_dict=True,
+        y_true, y_pred, labels=np.arange(len(class_names)),\n        target_names=class_names, output_dict=True,
         zero_division=0
     )
     clf_report_df = pd.DataFrame(clf_report).transpose()
@@ -148,7 +148,7 @@ def full_classification_report_sklearn(model, X, y):
     print(f"Test Accuracy: {acc:.4f}\n")
 
     # Confusion Matrix
-    cm = confusion_matrix(y, y_pred)
+    cm = confusion_matrix(y, y_pred, labels=np.arange(len(class_names)))
     cm_df = pd.DataFrame(cm, index=class_names, columns=class_names)
     print("Confusion Matrix:\n")
     display(cm_df)
@@ -174,7 +174,7 @@ def full_classification_report_sklearn(model, X, y):
 
     # Classification Report
     clf_report = classification_report(
-        y, y_pred, target_names=class_names, output_dict=True,
+        y, y_pred, labels=np.arange(len(class_names)),\n        target_names=class_names, output_dict=True,
         zero_division=0
     )
     clf_report_df = pd.DataFrame(clf_report).transpose()
@@ -203,7 +203,7 @@ def evaluate_sklearn_models(models_list, X_test, y_test):
         print(f"Test Accuracy: {acc:.4f}\n")
 
         # Confusion Matrix
-        cm = confusion_matrix(y_test, y_pred)
+        cm = confusion_matrix(y_test, y_pred, labels=np.arange(len(class_names)))
         cm_df = pd.DataFrame(cm, index=class_names, columns=class_names)
         print("Confusion Matrix:\n")
         display(cm_df)
@@ -228,7 +228,7 @@ def evaluate_sklearn_models(models_list, X_test, y_test):
 
         # Classification Report
         clf_report = classification_report(
-            y_test, y_pred, target_names=class_names, output_dict=True,
+            y_test, y_pred, labels=np.arange(len(class_names)),\n            target_names=class_names, output_dict=True,
             zero_division=0
         )
         clf_report_df = pd.DataFrame(clf_report).transpose()
